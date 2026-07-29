@@ -1,35 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AppointmentSection, PageHero, PageShell } from "../components";
-import { services } from "../data";
+import { PageShell } from "../components";
+import { ServicesCatalog } from "./ServicesCatalog";
 
-export const metadata: Metadata = { title: "Услуги" };
+export const metadata: Metadata = {
+  title: "Услуги",
+  description: "Услуги и цены Dental Liberty: поиск по опубликованному прайс-листу и удобные фильтры.",
+};
 
 export default function ServicesPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Услуги"
-        title="Стоматология для здоровья и уверенной улыбки"
-        text="Основные направления Dental Liberty — от диагностики и терапии до ортопедии, хирургии и эстетических реставраций."
-        aside={<span className="hero-stat"><strong>6</strong> основных направлений</span>}
-      />
-      <section className="section page-section">
-        <div className="services-list">
-          {services.map((service) => (
-            <Link href={`/services/${service.slug}`} className="service-row" key={service.slug}>
-              <span>{service.number}</span>
-              <div>
-                <h2>{service.title}</h2>
-                <p>{service.lead}</p>
-                <ul>{service.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-              </div>
-              <b>→</b>
-            </Link>
-          ))}
-        </div>
+      <section className="services-catalog-hero">
+        <div className="catalog-hero-line" aria-hidden="true"><span /><span /></div>
+        <span className="eyebrow">Услуги</span>
+        <h1>Все направления лечения</h1>
+        <p>
+          Найдите нужную услугу с помощью поиска и категорий. Названия и цены
+          перенесены из опубликованного прайс-листа Dental Liberty в Яндекс Картах.
+        </p>
       </section>
-      <AppointmentSection />
+
+      <ServicesCatalog />
+
+      <section className="catalog-consultation">
+        <div>
+          <span className="eyebrow eyebrow-light">Консультация</span>
+          <h2>Не знаете, какая услуга вам нужна?</h2>
+          <p>Администратор уточнит ваш запрос и поможет выбрать направление и специалиста.</p>
+        </div>
+        <Link className="button button-light" href="/#appointment">
+          Записаться на консультацию
+        </Link>
+      </section>
     </PageShell>
   );
 }

@@ -3,54 +3,47 @@
 import Link from "next/link";
 import { FormEvent, ReactNode, useState } from "react";
 import { clinic, navItems, services } from "./data";
+import { MobileStaggeredMenu } from "./mobile-staggered-menu";
+
+function NavbarLogo() {
+  return (
+    <Link className="brand navbar-brand" href="/" aria-label="Dental Liberty — главная">
+      <picture className="navbar-logo-picture">
+        <source media="(max-width: 900px)" srcSet="/logomini.png" />
+        <img className="navbar-logo-image" src="/logo.png" alt="" />
+      </picture>
+    </Link>
+  );
+}
 
 export function Logo() {
   return (
-    <Link className="brand" href="/" aria-label="Dental Liberty — главная">
-      <span className="brand-mark" aria-hidden="true">
-        <span>D</span>
-        <span>L</span>
-      </span>
-      <span className="brand-copy">
-        <strong>DENTAL LIBERTY</strong>
-        <small>стоматологическая клиника</small>
-      </span>
+    <Link className="brand footer-logo" href="/" aria-label="Dental Liberty — главная">
+      <img className="footer-logo-image" src="/logo.png" alt="" />
     </Link>
   );
 }
 
 export function Header() {
-  const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Logo />
-        <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Основная навигация">
+        <NavbarLogo />
+        <nav className="main-nav" aria-label="Основная навигация">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
-          <a className="mobile-phone" href={clinic.phoneHref}>{clinic.phone}</a>
         </nav>
         <div className="header-actions">
           <a className="header-phone" href={clinic.phoneHref}>
             <strong>{clinic.phone}</strong>
-            <small>Пн—Сб, 09:00–20:00</small>
           </a>
           <Link className="button button-small" href="/#appointment">
             Записаться
           </Link>
-          <button
-            className={open ? "menu-toggle is-open" : "menu-toggle"}
-            type="button"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
-          >
-            <span />
-            <span />
-          </button>
+          <MobileStaggeredMenu />
         </div>
       </div>
     </header>
@@ -63,9 +56,9 @@ export function Footer() {
       <div className="footer-grid">
         <div className="footer-brand">
           <Logo />
-          <p>Стоматология с внимательным подходом к планированию лечения.</p>
+          <p>Стоматология с внимательным подходом к планированию лечения.</p>
           <a className="text-link" href={clinic.whatsapp} target="_blank" rel="noreferrer">
-            Написать в WhatsApp <span>↗</span>
+            Написать в WhatsApp <span>↗</span>
           </a>
         </div>
         <div>
@@ -93,63 +86,73 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Dental Liberty</span>
+        <span>© 2026 Dental Liberty</span>
         <div>
           <Link href="/privacy">Политика конфиденциальности</Link>
-          <Link href="/consent">Согласие на обработку данных</Link>
+          <Link href="/consent">Согласие на обработку данных</Link>
         </div>
       </div>
     </footer>
   );
 }
 
-export function AppointmentForm({ compact = false }: { compact?: boolean }) {
+export function AppointmentForm() {
   const [sent, setSent] = useState(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const message = [
-      "Здравствуйте! Хочу записаться в Dental Liberty.",
+      "Здравствуйте! Хочу записаться в Dental Liberty.",
       `Имя: ${form.get("name")}`,
       `Телефон: ${form.get("phone")}`,
-      `Услуга: ${form.get("service")}`,
-      form.get("comment") ? `Комментарий: ${form.get("comment")}` : "",
+      `Описание проблемы: ${form.get("problem")}`,
     ].filter(Boolean).join("\n");
     setSent(true);
     window.open(`${clinic.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <form className={compact ? "appointment-form compact" : "appointment-form"} onSubmit={submit}>
+    <form className="appointment-form" onSubmit={submit} aria-label="Форма записи на консультацию">
       <label>
-        <span>Ваше имя</span>
-        <input name="name" autoComplete="name" placeholder="Как к вам обращаться" required />
-      </label>
-      <label>
-        <span>Телефон</span>
-        <input name="phone" type="tel" autoComplete="tel" placeholder="+7 (___) ___-__-__" required />
+        <span>Ваше имя <b aria-hidden="true">*</b></span>
+        <input name="name" autoComplete="name" placeholder="Как к вам обращаться" required />
       </label>
       <label>
-        <span>Направление</span>
-        <select name="service" defaultValue="Консультация">
-          <option>Консультация</option>
-          {services.map((service) => <option key={service.slug}>{service.title}</option>)}
-        </select>
+        <span>Телефон <b aria-hidden="true">*</b></span>
+        <input
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          minLength={10}
+          placeholder="+7 (___) ___-__-__"
+          required
+        />
       </label>
-      {!compact && (
-        <label className="form-comment">
-          <span>Комментарий</span>
-          <textarea name="comment" rows={3} placeholder="Коротко опишите ваш вопрос — при необходимости" />
-        </label>
-      )}
-      <label className="consent-check">
-        <input name="consent" type="checkbox" required />
-        <span>Согласен(на) на <Link href="/consent">обработку персональных данных</Link></span>
+      <label className="form-problem">
+        <span>Описание проблемы <b aria-hidden="true">*</b></span>
+        <textarea
+          name="problem"
+          rows={4}
+          placeholder="Коротко опишите, что вас беспокоит"
+          required
+        />
       </label>
-      <button className="button button-light" type="submit">
-        {sent ? "Перейти в WhatsApp" : "Отправить заявку"}
-      </button>
+      <div className="appointment-form-footer">
+        <div className="appointment-form-legal">
+          <label className="consent-check">
+            <input name="consent" type="checkbox" required />
+            <span>Я соглашаюсь на <Link href="/consent">обработку персональных данных</Link></span>
+          </label>
+          <span className="form-status" aria-live="polite">
+            {sent ? "WhatsApp открыт с готовым сообщением." : ""}
+          </span>
+        </div>
+        <button className="button button-light" type="submit">
+          {sent ? "Перейти в WhatsApp" : "Отправить заявку"}
+        </button>
+      </div>
     </form>
   );
 }
@@ -158,9 +161,9 @@ export function AppointmentSection() {
   return (
     <section className="appointment-section" id="appointment">
       <div className="appointment-copy">
-        <span className="eyebrow eyebrow-light">Запись на консультацию</span>
-        <h2>Обсудим ваш случай спокойно и по делу</h2>
-        <p>Оставьте контакты — откроется WhatsApp с готовым сообщением для администратора.</p>
+        <span className="eyebrow eyebrow-light">Запись на консультацию</span>
+        <h2>Обсудим ваш случай спокойно и по делу</h2>
+        <p>Оставьте контакты — откроется WhatsApp с готовым сообщением для администратора.</p>
         <a href={clinic.phoneHref}>{clinic.phone}</a>
       </div>
       <AppointmentForm />

@@ -37,7 +37,16 @@ yarn-error.log*
 
 # typescript
 next-env.d.ts
+*.tsbuildinfo
 /dist/
 /.wrangler/
 /outputs/
 /work/
+
+# source asset drop folders (optimized runtime copies live in /public)
+/about/
+/uslugi/
+/forhero.png
+/logo.png
+/logomini.png
+/minilogo.png
