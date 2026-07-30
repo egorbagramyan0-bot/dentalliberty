@@ -196,7 +196,7 @@ export const prices = [
 export const navItems = [
   { href: "/#about", label: "О клинике" },
   { href: "/services", label: "Услуги" },
-  { href: "/doctors", label: "Врачи" },
+  { href: "/#doctors", label: "Врачи" },
   { href: "/#reviews", label: "Отзывы" },
   { href: "/#contacts", label: "Контакты" },
 ];

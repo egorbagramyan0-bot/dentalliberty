@@ -153,13 +153,12 @@ export default function Home() {
           </div>
       </section>
 
-      <section className="section doctors-preview">
+      <section className="section doctors-preview" id="doctors">
         <div className="section-heading">
           <div>
             <span className="eyebrow">Специалисты</span>
             <h2>Команда Dental Liberty</h2>
           </div>
-          <Link className="text-link" href="/doctors">Все специалисты <span>→</span></Link>
         </div>
         <div className="doctors-grid">
           {doctors.map((doctor) => (
