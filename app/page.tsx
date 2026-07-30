@@ -7,56 +7,48 @@ const homepageServices = [
     slug: "therapy",
     title: "Терапевтическая стоматология",
     lead: "Лечение кариеса, пульпита, периодонтита и другие процедуры",
-    href: "/services/therapy",
     image: "/uslugi/therapy.png",
   },
   {
     slug: "aesthetics",
     title: "Эстетическая стоматология",
     lead: "Отбеливание, виниры, реставрации для красивой улыбки",
-    href: "/services/aesthetics",
     image: "/uslugi/aesthetics.png",
   },
   {
     slug: "implantation",
     title: "Имплантация зубов",
     lead: "Надёжные импланты и восстановление утраченных зубов",
-    href: "/services/surgery",
     image: "/uslugi/implantation.png",
   },
   {
     slug: "orthodontics",
     title: "Ортодонтия",
     lead: "Исправление прикуса брекетами и элайнерами для детей и взрослых",
-    href: "/services",
     image: "/uslugi/orthodontics.png",
   },
   {
     slug: "hygiene",
     title: "Профессиональная гигиена",
     lead: "Комплексная чистка и профилактика заболеваний полости рта",
-    href: "/services/hygiene",
     image: "/uslugi/hygiene.png",
   },
   {
     slug: "pediatric",
     title: "Детская стоматология",
     lead: "Лечение и профилактика для самых маленьких пациентов",
-    href: "/services",
     image: "/uslugi/pediatric.png",
   },
   {
     slug: "surgery",
     title: "Хирургическая стоматология",
     lead: "Удаление зубов любой сложности, пластика уздечек и др.",
-    href: "/services/surgery",
     image: "/uslugi/surgery.png",
   },
   {
     slug: "diagnostics",
     title: "Диагностика",
     lead: "Цифровая диагностика, КТ, 3D-моделирование и точный план лечения",
-    href: "/services",
     image: "/uslugi/diagnostics.png",
   },
 ];
@@ -111,7 +103,7 @@ export default function Home() {
               <div className="service-card-copy">
                 <h3>{service.title}</h3>
                 <p>{service.lead}</p>
-                <Link className="card-link" href={service.href}>Подробнее <b>→</b></Link>
+                <Link className="card-link" href="/services">Подробнее <b>→</b></Link>
               </div>
               <img
                 className={`service-image service-image-${service.slug}`}
