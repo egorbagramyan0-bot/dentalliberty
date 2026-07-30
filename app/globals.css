@@ -3014,7 +3014,7 @@ main {
   gap: 13px;
 }
 
-.catalog-details-link {
+.catalog-appointment-link {
   min-height: 40px;
   padding: 0 15px;
   display: inline-flex;
@@ -3028,21 +3028,10 @@ main {
   font-weight: 600;
 }
 
-.catalog-details-link span {
-  transition: transform 0.2s ease;
-}
-
-.catalog-details-link:hover span {
-  transform: translateX(3px);
-}
-
-.catalog-appointment-link {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  color: var(--olive-dark);
-  font-size: 11px;
-  font-weight: 600;
+.catalog-appointment-link:hover {
+  color: white;
+  background: var(--olive-dark);
+  border-color: var(--olive-dark);
 }
 
 .catalog-service-image {
@@ -3303,13 +3292,9 @@ main {
     gap: 10px;
   }
 
-  .catalog-details-link {
-    min-height: 38px;
-    padding: 0 13px;
-  }
-
   .catalog-appointment-link {
     min-height: 38px;
+    padding: 0 13px;
   }
 
   .catalog-consultation {

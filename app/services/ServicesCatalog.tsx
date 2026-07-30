@@ -112,9 +112,6 @@ export function ServicesCatalog() {
                 <h2>{service.name}</h2>
                 <div className="catalog-price-value">{service.price}</div>
                 <div className="catalog-card-actions">
-                  <Link className="catalog-details-link" href={service.href}>
-                    О направлении <span>→</span>
-                  </Link>
                   <Link className="catalog-appointment-link" href="/#appointment">
                     Записаться
                   </Link>
